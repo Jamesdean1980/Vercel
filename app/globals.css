@@ -10,6 +10,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Prefer `rounded-button` on buttons / button-style links instead of pills or arbitrary radii */
+  --radius-button: 0.3125rem;
+}
+
+/* Project default: subdued corners for buttons (not pills) */
+@utility rounded-button {
+  border-radius: var(--radius-button);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +30,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Native <dialog> backdrop (popover / modals) */
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.45);
+}
+
+/* Mobile: centered farmer login — stronger dim for focus */
+.farmer-login-dialog--modal::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
 }
